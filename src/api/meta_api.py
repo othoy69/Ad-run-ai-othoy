@@ -11,9 +11,30 @@ from typing import Any, Dict, List, Optional
 import requests
 
 from src.config import get_config
-from src.utils.logging_system import get_api_logger
 
-logger = get_api_logger()
+# Lazy logger initialization
+_logger = None
+
+
+def _get_logger():
+    """Get or create the module logger."""
+    global _logger
+    if _logger is None:
+        from src.utils.logging_system import get_api_logger
+        _logger = get_api_logger()
+    return _logger
+
+
+def _log_info(msg: str):
+    _get_logger().info(msg)
+
+
+def _log_warning(msg: str):
+    _get_logger().warning(msg)
+
+
+def _log_error(msg: str):
+    _get_logger().error(msg)
 
 
 @dataclass
@@ -33,6 +54,57 @@ class AdMetrics:
 
 
 @dataclass
+class Campaign:
+    """Campaign data."""
+    id: str
+    name: str
+    objective: str
+    status: str
+    daily_budget: Optional[float] = None
+    lifetime_budget: Optional[float] = None
+    insights: Optional[Dict] = None
+
+
+@dataclass
+class AdSet:
+    """Ad set data."""
+    id: str
+    name: str
+    campaign_id: str
+    status: str
+    daily_budget: Optional[float] = None
+    bid_strategy: Optional[str] = None
+
+
+@dataclass
+class Ad:
+    """Ad data."""
+    id: str
+    name: str
+    adset_id: str
+    status: str
+    creative_title: Optional[str] = None
+    creative_body: Optional[str] = None
+
+
+@dataclass
+class Insights:
+    """Insights data."""
+    campaign_id: str
+    adset_id: Optional[str] = None
+    ad_id: Optional[str] = None
+    spend: float = 0.0
+    impressions: int = 0
+    clicks: int = 0
+    reach: int = 0
+    ctr: float = 0.0
+    cpc: float = 0.0
+    cpm: float = 0.0
+    date_start: str = ""
+    date_end: str = ""
+
+
+@dataclass
 class PagePost:
     """Facebook/Instagram post data."""
     post_id: str
@@ -42,22 +114,52 @@ class PagePost:
     is_published: bool = True
 
 
+class RateLimitError(Exception):
+    """Raised when rate limit is exceeded."""
+    pass
+
+
+class AuthenticationError(Exception):
+    """Raised when authentication fails."""
+    pass
+
+
+class APIRequestError(Exception):
+    """Raised when API request fails."""
+    pass
+
+
 class MetaMarketingAPI:
-    """Meta Marketing API connector."""
+    """Meta Marketing API connector with retry and rate limit handling."""
 
     BASE_URL = "https://graph.facebook.com"
     API_VERSION = "v19.0"
 
-    def __init__(self, access_token: Optional[str] = None):
+    def __init__(
+        self,
+        access_token: Optional[str] = None,
+        ad_account_id: Optional[str] = None,
+        retry_count: int = 3,
+        rate_limit_delay: float = 0.5
+    ):
         config = get_config()
         self.access_token = access_token or config.meta.access_token
-        self.ad_account_id = config.meta.ad_account_id
+        self.ad_account_id = ad_account_id or config.meta.ad_account_id
         self.page_id = config.meta.page_id
         self.page_access_token = config.meta.page_access_token
         self.instagram_account_id = config.meta.instagram_business_account_id
         self.instagram_access_token = config.meta.instagram_access_token
-        self._rate_limit_delay = 0.5
-        self._retry_count = 3
+        self._retry_count = retry_count
+        self._rate_limit_delay = rate_limit_delay
+        self._session = requests.Session()
+
+    def _get_logger(self):
+        """Lazy logger getter."""
+        global _logger
+        if _logger is None:
+            from src.utils.logging_system import get_api_logger
+            _logger = get_api_logger()
+        return _logger
 
     def _make_request(
         self,
@@ -77,58 +179,77 @@ class MetaMarketingAPI:
             "Content-Type": "application/json"
         }
 
-        default_params = {"access_token": token}
+        request_params = {"access_token": token}
         if params:
-            default_params.update(params)
+            request_params.update(params)
 
         try:
+            # Rate limiting delay
             time.sleep(self._rate_limit_delay)
 
-            response = requests.request(
+            response = self._session.request(
                 method=method,
                 url=url,
                 headers=headers,
-                params=default_params,
+                params=request_params,
                 json=data
             )
 
+            # Handle rate limiting (429)
             if response.status_code == 429:
+                wait_time = int(response.headers.get('Retry-After', 60))
+                self._get_logger().warning(f"Rate limited, waiting {wait_time}s")
                 if retry < self._retry_count:
-                    wait_time = int(response.headers.get('Retry-After', 60))
-                    logger.warning(f"Rate limited, waiting {wait_time}s")
                     time.sleep(wait_time)
-                    return self._make_request(method, endpoint, params, data, access_token, retry + 1)
-                raise Exception("Rate limit exceeded")
+                    return self._make_request(
+                        method, endpoint, params, data, access_token, retry + 1
+                    )
+                raise RateLimitError(f"Rate limit exceeded after {self._retry_count} retries")
 
-            response.raise_for_status()
+            # Handle authentication errors
+            if response.status_code == 401:
+                raise AuthenticationError("Invalid or expired access token")
+
+            # Handle other errors
+            if response.status_code >= 400:
+                error_data = response.json() if response.content else {}
+                error_msg = error_data.get('error', {}).get('message', response.text)
+                self._get_logger().error(f"API error {response.status_code}: {error_msg}")
+                if retry < self._retry_count:
+                    time.sleep(2 ** retry)
+                    return self._make_request(
+                        method, endpoint, params, data, access_token, retry + 1
+                    )
+                raise APIRequestError(f"Request failed: {error_msg}")
+
             return response.json()
 
         except requests.exceptions.RequestException as e:
+            self._get_logger().warning(f"Request failed, retry {retry + 1}/{self._retry_count}: {e}")
             if retry < self._retry_count:
-                logger.warning(f"Request failed, retry {retry + 1}/{self._retry_count}: {e}")
                 time.sleep(2 ** retry)
-                return self._make_request(method, endpoint, params, data, access_token, retry + 1)
-            logger.error(f"API request failed after {self._retry_count} retries: {e}")
-            raise
+                return self._make_request(
+                    method, endpoint, params, data, access_token, retry + 1
+                )
+            self._get_logger().error(f"API request failed after {self._retry_count} retries: {e}")
+            raise APIRequestError(f"Request failed after {self._retry_count} retries: {e}")
 
-    # ============ Ad Campaign Methods ============
+    # ============ Campaign Methods ============
 
     def get_campaigns(
         self,
         date_preset: str = "last_30d",
-        fields: Optional[List[str]] = None
-    ) -> List[Dict]:
+        fields: Optional[List[str]] = None,
+        limit: int = 100
+    ) -> List[Campaign]:
         """Get ad campaigns from the ad account."""
         if fields is None:
-            fields = [
-                "id", "name", "objective", "status",
-                "insights{impressions,reach,clicks,spend,ctr,cpc,cpm}"
-            ]
+            fields = ["id", "name", "objective", "status", "daily_budget", "lifetime_budget"]
 
         params = {
             "fields": ",".join(fields),
             "date_preset": date_preset,
-            "limit": 100
+            "limit": limit
         }
 
         response = self._make_request(
@@ -137,368 +258,376 @@ class MetaMarketingAPI:
             params=params
         )
 
-        campaigns = response.get('data', [])
-        logger.info(f"Retrieved {len(campaigns)} campaigns")
-
-        return campaigns
-
-    def get_ad_sets(self, campaign_id: str) -> List[Dict]:
-        """Get ad sets for a campaign."""
-        params = {
-            "fields": "id,name,status,daily_budget,lifetime_budget,bid_strategy",
-            "limit": 100
-        }
-
-        response = self._make_request(
-            "GET",
-            f"{campaign_id}/adsets",
-            params=params
-        )
-
-        return response.get('data', [])
-
-    def get_ads(self, ad_set_id: str) -> List[Dict]:
-        """Get ads for an ad set."""
-        params = {
-            "fields": "id,name,status,creative{title,body,image_url}",
-            "limit": 100
-        }
-
-        response = self._make_request(
-            "GET",
-            f"{ad_set_id}/ads",
-            params=params
-        )
-
-        return response.get('data', [])
-
-    def get_campaign_metrics(
-        self,
-        date_range: Optional[Dict] = None,
-        level: str = "campaign"
-    ) -> List[AdMetrics]:
-        """Get detailed metrics for campaigns."""
-        if date_range is None:
-            end_date = datetime.now().strftime('%Y-%m-%d')
-            start_date = (datetime.now() - timedelta(days=7)).strftime('%Y-%m-%d')
-            date_range = {"since": start_date, "until": end_date}
-
-        params = {
-            "fields": ",".join([
-                "campaign_id",
-                "campaign_name",
-                "spend",
-                "impressions",
-                "reach",
-                "clicks",
-                "ctr",
-                "cpc",
-                "cpm",
-                "actions"
-            ]),
-            "time_range": f"{date_range['since']},{date_range['until']}",
-            "level": level,
-            "limit": 100
-        }
-
-        response = self._make_request(
-            "GET",
-            f"act_{self.ad_account_id}/insights",
-            params=params
-        )
-
-        metrics = []
+        campaigns = []
         for item in response.get('data', []):
-            spend = float(item.get('spend', 0))
-            impressions = int(item.get('impressions', 0))
-            clicks = int(item.get('clicks', 0))
-            reach = int(item.get('reach', 0))
-
-            ctr = (clicks / impressions * 100) if impressions > 0 else 0
-            cpc = (spend / clicks) if clicks > 0 else 0
-            cpm = (spend / impressions * 1000) if impressions > 0 else 0
-
-            metrics.append(AdMetrics(
-                campaign_id=item.get('campaign_id', ''),
-                campaign_name=item.get('campaign_name', ''),
-                spend=spend,
-                impressions=impressions,
-                clicks=clicks,
-                reach=reach,
-                ctr=ctr,
-                cpc=cpc,
-                cpm=cpm,
-                date_start=date_range['since'],
-                date_end=date_range['until']
+            campaigns.append(Campaign(
+                id=item.get('id', ''),
+                name=item.get('name', ''),
+                objective=item.get('objective', ''),
+                status=item.get('status', ''),
+                daily_budget=self._parse_budget(item.get('daily_budget')),
+                lifetime_budget=self._parse_budget(item.get('lifetime_budget')),
+                insights=item.get('insights', {}).get('data', [{}])[0] if 'insights' in item else None
             ))
 
-        logger.info(f"Retrieved {len(metrics)} campaign metrics")
-        return metrics
+        self._get_logger().info(f"Retrieved {len(campaigns)} campaigns")
+        return campaigns
 
-    def update_campaign_budget(
+    def get_campaign(self, campaign_id: str) -> Optional[Campaign]:
+        """Get a single campaign by ID."""
+        params = {
+            "fields": "id,name,objective,status,daily_budget,lifetime_budget,insights"
+        }
+
+        try:
+            response = self._make_request("GET", campaign_id, params=params)
+            item = response
+            return Campaign(
+                id=item.get('id', ''),
+                name=item.get('name', ''),
+                objective=item.get('objective', ''),
+                status=item.get('status', ''),
+                daily_budget=self._parse_budget(item.get('daily_budget')),
+                lifetime_budget=self._parse_budget(item.get('lifetime_budget'))
+            )
+        except Exception as e:
+            self._get_logger().error(f"Failed to get campaign {campaign_id}: {e}")
+            return None
+
+    def update_campaign(
         self,
         campaign_id: str,
+        status: Optional[str] = None,
         daily_budget: Optional[float] = None,
         lifetime_budget: Optional[float] = None
     ) -> bool:
-        """Update campaign budget."""
+        """Update campaign settings."""
         data = {}
-        if daily_budget:
-            data['daily_budget'] = str(int(daily_budget * 100))  # Convert to cents
-        if lifetime_budget:
+        if status:
+            data['status'] = status
+        if daily_budget is not None:
+            data['daily_budget'] = str(int(daily_budget * 100))
+        if lifetime_budget is not None:
             data['lifetime_budget'] = str(int(lifetime_budget * 100))
 
         if not data:
             return False
 
         try:
-            self._make_request(
-                "POST",
-                f"{campaign_id}",
-                data=data
-            )
-            logger.info(f"Updated budget for campaign {campaign_id}")
+            self._make_request("POST", campaign_id, data=data)
+            self._get_logger().info(f"Updated campaign {campaign_id}")
             return True
         except Exception as e:
-            logger.error(f"Failed to update campaign budget: {e}")
+            self._get_logger().error(f"Failed to update campaign {campaign_id}: {e}")
             return False
 
-    # ============ Facebook Page Methods ============
+    # ============ AdSet Methods ============
 
-    def get_page_info(self) -> Dict:
-        """Get Facebook Page information."""
-        params = {
-            "fields": "id,name,about,fan_count,followers_count,picture"
-        }
-
-        return self._make_request(
-            "GET",
-            f"{self.page_id}",
-            params=params,
-            access_token=self.page_access_token
-        )
-
-    def create_page_post(
+    def get_adsets(
         self,
-        message: str,
-        image_path: Optional[str] = None,
-        video_path: Optional[str] = None,
-        link: Optional[str] = None
-    ) -> Optional[PagePost]:
-        """Create a post on the Facebook Page."""
-        data = {"message": message}
+        campaign_id: Optional[str] = None,
+        fields: Optional[List[str]] = None,
+        limit: int = 100
+    ) -> List[AdSet]:
+        """Get ad sets, optionally filtered by campaign."""
+        if fields is None:
+            fields = ["id", "name", "campaign_id", "status", "daily_budget", "bid_strategy"]
 
-        if link:
-            data["link"] = link
-
-        endpoint = f"{self.page_id}/feed"
-
-        if image_path:
-            # Photo post
-            endpoint = f"{self.page_id}/photos"
-            files = {'source': open(image_path, 'rb')}
-            response = self._make_request(
-                "POST",
-                endpoint,
-                data={"message": message, "access_token": self.page_access_token}
-            )
-            # Handle multipart separately
-            try:
-                response = requests.post(
-                    f"{self.BASE_URL}/{self.API_VERSION}/{endpoint}",
-                    params={"access_token": self.page_access_token},
-                    files=files,
-                    data={"message": message}
-                )
-                return PagePost(
-                    post_id=response.json().get('post_id', ''),
-                    message=message,
-                    created_time=datetime.now().isoformat(),
-                    permalink_url=response.json().get('permalink_url', ''),
-                    is_published=True
-                )
-            except Exception as e:
-                logger.error(f"Failed to upload image: {e}")
-                return None
-
-        response = self._make_request(
-            "POST",
-            endpoint,
-            data=data,
-            access_token=self.page_access_token
-        )
-
-        post_id = response.get('id', '')
-        logger.info(f"Created Facebook post: {post_id}")
-
-        return PagePost(
-            post_id=post_id,
-            message=message,
-            created_time=datetime.now().isoformat(),
-            permalink_url=f"https://facebook.com/{self.page_id}/posts/{post_id}",
-            is_published=True
-        )
-
-    def get_page_posts(
-        self,
-        limit: int = 25,
-        since: Optional[str] = None
-    ) -> List[PagePost]:
-        """Get recent posts from the Facebook Page."""
         params = {
-            "fields": "id,message,created_time,full_picture,permalink_url,is_published",
+            "fields": ",".join(fields),
             "limit": limit
         }
 
-        if since:
-            params["since"] = since
+        endpoint = f"act_{self.ad_account_id}/adsets" if campaign_id is None else f"{campaign_id}/adsets"
 
-        response = self._make_request(
-            "GET",
-            f"{self.page_id}/posts",
-            params=params,
-            access_token=self.page_access_token
-        )
+        response = self._make_request("GET", endpoint, params=params)
 
-        posts = []
+        adsets = []
         for item in response.get('data', []):
-            posts.append(PagePost(
-                post_id=item.get('id', ''),
-                message=item.get('message', ''),
-                created_time=item.get('created_time', ''),
-                permalink_url=item.get('permalink_url', ''),
-                is_published=item.get('is_published', True)
+            adsets.append(AdSet(
+                id=item.get('id', ''),
+                name=item.get('name', ''),
+                campaign_id=item.get('campaign_id', ''),
+                status=item.get('status', ''),
+                daily_budget=self._parse_budget(item.get('daily_budget')),
+                bid_strategy=item.get('bid_strategy')
             ))
 
-        return posts
+        self._get_logger().info(f"Retrieved {len(adsets)} ad sets")
+        return adsets
 
-    # ============ Instagram Methods ============
-
-    def create_instagram_media(
-        self,
-        image_url: str,
-        caption: str,
-        is_carousel: bool = False
-    ) -> Optional[str]:
-        """Create Instagram media container."""
-        container_type = "carousel" if is_carousel else "IMAGE"
-
-        data = {
-            "image_url": image_url,
-            "caption": caption,
-            "media_type": container_type
+    def get_adset(self, adset_id: str) -> Optional[AdSet]:
+        """Get a single ad set by ID."""
+        params = {
+            "fields": "id,name,campaign_id,status,daily_budget,bid_strategy"
         }
 
-        response = self._make_request(
-            "POST",
-            f"{self.instagram_account_id}/media",
-            params=data,
-            access_token=self.instagram_access_token
-        )
-
-        media_id = response.get('id')
-        logger.info(f"Created Instagram media container: {media_id}")
-        return media_id
-
-    def publish_instagram_media(self, media_id: str) -> bool:
-        """Publish Instagram media."""
-        data = {"creation_id": media_id}
-
         try:
-            self._make_request(
-                "POST",
-                f"{self.instagram_account_id}/media_publish",
-                data=data,
-                access_token=self.instagram_access_token
+            response = self._make_request("GET", adset_id, params=params)
+            item = response
+            return AdSet(
+                id=item.get('id', ''),
+                name=item.get('name', ''),
+                campaign_id=item.get('campaign_id', ''),
+                status=item.get('status', ''),
+                daily_budget=self._parse_budget(item.get('daily_budget')),
+                bid_strategy=item.get('bid_strategy')
             )
-            logger.info(f"Published Instagram media: {media_id}")
-            return True
         except Exception as e:
-            logger.error(f"Failed to publish Instagram media: {e}")
+            self._get_logger().error(f"Failed to get adset {adset_id}: {e}")
+            return None
+
+    def update_adset(
+        self,
+        adset_id: str,
+        status: Optional[str] = None,
+        daily_budget: Optional[float] = None
+    ) -> bool:
+        """Update ad set settings."""
+        data = {}
+        if status:
+            data['status'] = status
+        if daily_budget is not None:
+            data['daily_budget'] = str(int(daily_budget * 100))
+
+        if not data:
             return False
 
-    def get_instagram_media(
+        try:
+            self._make_request("POST", adset_id, data=data)
+            self._get_logger().info(f"Updated adset {adset_id}")
+            return True
+        except Exception as e:
+            self._get_logger().error(f"Failed to update adset {adset_id}: {e}")
+            return False
+
+    # ============ Ad Methods ============
+
+    def get_ads(
         self,
-        limit: int = 25
-    ) -> List[Dict]:
-        """Get Instagram media."""
+        adset_id: Optional[str] = None,
+        fields: Optional[List[str]] = None,
+        limit: int = 100
+    ) -> List[Ad]:
+        """Get ads, optionally filtered by adset."""
+        if fields is None:
+            fields = ["id", "name", "adset_id", "status", "creative{title,body,image_url}"]
+
         params = {
-            "fields": "id,caption,media_type,media_url,thumbnail_url,timestamp,permalink,like_count,comments_count",
+            "fields": ",".join(fields),
             "limit": limit
         }
 
-        response = self._make_request(
-            "GET",
-            f"{self.instagram_account_id}/media",
-            params=params,
-            access_token=self.instagram_access_token
-        )
+        endpoint = f"act_{self.ad_account_id}/ads" if adset_id is None else f"{adset_id}/ads"
 
-        return response.get('data', [])
+        response = self._make_request("GET", endpoint, params=params)
 
-    def create_instagram_story(
-        self,
-        image_url: str
-    ) -> Optional[str]:
-        """Create Instagram story."""
-        data = {
-            "image_url": image_url,
-            "media_type": "STORIES"
-        }
+        ads = []
+        for item in response.get('data', []):
+            creative = item.get('creative', {})
+            ads.append(Ad(
+                id=item.get('id', ''),
+                name=item.get('name', ''),
+                adset_id=item.get('adset_id', ''),
+                status=item.get('status', ''),
+                creative_title=creative.get('title'),
+                creative_body=creative.get('body')
+            ))
 
-        response = self._make_request(
-            "POST",
-            f"{self.instagram_account_id}/media",
-            params=data,
-            access_token=self.instagram_access_token
-        )
+        self._get_logger().info(f"Retrieved {len(ads)} ads")
+        return ads
 
-        media_id = response.get('id')
-        if media_id:
-            return self.publish_instagram_media(media_id)
-
-        return None
-
-    # ============ Utility Methods ============
-
-    def refresh_access_token(self, app_id: str, app_secret: str) -> Optional[str]:
-        """Refresh the page access token."""
+    def get_ad(self, ad_id: str) -> Optional[Ad]:
+        """Get a single ad by ID."""
         params = {
-            "grant_type": "fb_exchange_token",
-            "client_id": app_id,
-            "client_secret": app_secret,
-            "fb_exchange_token": self.page_access_token
+            "fields": "id,name,adset_id,status,creative{title,body,image_url}"
         }
 
-        response = requests.get(
-            f"{self.BASE_URL}/oauth/access_token",
-            params=params
-        )
+        try:
+            response = self._make_request("GET", ad_id, params=params)
+            item = response
+            creative = item.get('creative', {})
+            return Ad(
+                id=item.get('id', ''),
+                name=item.get('name', ''),
+                adset_id=item.get('adset_id', ''),
+                status=item.get('status', ''),
+                creative_title=creative.get('title'),
+                creative_body=creative.get('body')
+            )
+        except Exception as e:
+            self._get_logger().error(f"Failed to get ad {ad_id}: {e}")
+            return None
 
-        data = response.json()
-        new_token = data.get('access_token')
+    def update_ad(self, ad_id: str, status: Optional[str] = None) -> bool:
+        """Update ad status."""
+        if not status:
+            return False
 
-        if new_token:
-            self.page_access_token = new_token
-            logger.info("Access token refreshed successfully")
+        try:
+            self._make_request("POST", ad_id, data={'status': status})
+            self._get_logger().info(f"Updated ad {ad_id}")
+            return True
+        except Exception as e:
+            self._get_logger().error(f"Failed to update ad {ad_id}: {e}")
+            return False
 
-        return new_token
+    # ============ Insights Methods ============
 
-    def get_ad_account_insights(
+    def get_insights(
         self,
-        date_preset: str = "last_7d"
-    ) -> Dict:
-        """Get overall ad account insights."""
+        level: str = "campaign",
+        date_preset: Optional[str] = None,
+        date_range: Optional[Dict] = None,
+        fields: Optional[List[str]] = None
+    ) -> List[Insights]:
+        """Get insights at campaign, adset, or ad level."""
+        if fields is None:
+            fields = [
+                "campaign_id", "adset_id", "ad_id",
+                "spend", "impressions", "clicks", "reach", "ctr", "cpc", "cpm"
+            ]
+
         params = {
-            "date_preset": date_preset,
-            "fields": "impressions,reach,clicks,spend,ctr,cpc,cpm,actions"
+            "fields": ",".join(fields),
+            "level": level,
+            "limit": 100
         }
 
-        return self._make_request(
+        if date_preset:
+            params["date_preset"] = date_preset
+        elif date_range:
+            params["time_range"] = f"{date_range['since']},{date_range['until']}"
+
+        response = self._make_request(
             "GET",
             f"act_{self.ad_account_id}/insights",
             params=params
         )
+
+        insights = []
+        for item in response.get('data', []):
+            spend = float(item.get('spend', 0))
+            impressions = int(item.get('impressions', 0))
+            clicks = int(item.get('clicks', 0))
+            reach = int(item.get('reach', 0))
+
+            insights.append(Insights(
+                campaign_id=item.get('campaign_id', ''),
+                adset_id=item.get('adset_id'),
+                ad_id=item.get('ad_id'),
+                spend=spend,
+                impressions=impressions,
+                clicks=clicks,
+                reach=reach,
+                ctr=float(item.get('ctr', 0)),
+                cpc=float(item.get('cpc', 0)),
+                cpm=float(item.get('cpm', 0)),
+                date_start=item.get('date_start', ''),
+                date_end=item.get('date_end', '')
+            ))
+
+        self._get_logger().info(f"Retrieved {len(insights)} insights records")
+        return insights
+
+    def get_campaign_insights(
+        self,
+        campaign_id: str,
+        date_range: Optional[Dict] = None
+    ) -> List[Insights]:
+        """Get insights for a specific campaign."""
+        params = {
+            "fields": "spend,impressions,clicks,reach,ctr,cpc,cpm",
+            "level": "campaign",
+            "limit": 100
+        }
+
+        if date_range:
+            params["time_range"] = f"{date_range['since']},{date_range['until']}"
+
+        response = self._make_request("GET", f"{campaign_id}/insights", params=params)
+
+        insights = []
+        for item in response.get('data', []):
+            insights.append(Insights(
+                campaign_id=campaign_id,
+                spend=float(item.get('spend', 0)),
+                impressions=int(item.get('impressions', 0)),
+                clicks=int(item.get('clicks', 0)),
+                reach=int(item.get('reach', 0)),
+                ctr=float(item.get('ctr', 0)),
+                cpc=float(item.get('cpc', 0)),
+                cpm=float(item.get('cpm', 0)),
+                date_start=item.get('date_start', ''),
+                date_end=item.get('date_end', '')
+            ))
+
+        return insights
+
+    # ============ Helper Methods ============
+
+    @staticmethod
+    def _parse_budget(value: Optional[str]) -> Optional[float]:
+        """Parse budget from cents to dollars."""
+        if value is None:
+            return None
+        try:
+            return float(value) / 100
+        except (ValueError, TypeError):
+            return None
+
+    @staticmethod
+    def _calculate_ctr(clicks: int, impressions: int) -> float:
+        """Calculate click-through rate."""
+        return (clicks / impressions * 100) if impressions > 0 else 0.0
+
+    @staticmethod
+    def _calculate_cpc(spend: float, clicks: int) -> float:
+        """Calculate cost per click."""
+        return (spend / clicks) if clicks > 0 else 0.0
+
+    @staticmethod
+    def _calculate_cpm(spend: float, impressions: int) -> float:
+        """Calculate cost per thousand impressions."""
+        return (spend / impressions * 1000) if impressions > 0 else 0.0
+
+    # ============ Token Management ============
+
+    def validate_access_token(self) -> bool:
+        """Validate if the access token is valid."""
+        try:
+            response = self._make_request(
+                "GET",
+                "me",
+                params={"fields": "id,name"}
+            )
+            return 'id' in response
+        except Exception:
+            return False
+
+    def refresh_access_token(self, app_id: str, app_secret: str) -> Optional[str]:
+        """Refresh the access token."""
+        params = {
+            "grant_type": "fb_exchange_token",
+            "client_id": app_id,
+            "client_secret": app_secret,
+            "fb_exchange_token": self.access_token
+        }
+
+        try:
+            response = requests.get(
+                f"{self.BASE_URL}/oauth/access_token",
+                params=params
+            )
+            data = response.json()
+            new_token = data.get('access_token')
+            if new_token:
+                self.access_token = new_token
+                self._get_logger().info("Access token refreshed successfully")
+            return new_token
+        except Exception as e:
+            self._get_logger().error(f"Failed to refresh token: {e}")
+            return None
 
 
 # Singleton instance
@@ -511,3 +640,9 @@ def get_meta_api() -> MetaMarketingAPI:
     if _meta_api_instance is None:
         _meta_api_instance = MetaMarketingAPI()
     return _meta_api_instance
+
+
+def reset_meta_api():
+    """Reset the singleton instance (for testing)."""
+    global _meta_api_instance
+    _meta_api_instance = None

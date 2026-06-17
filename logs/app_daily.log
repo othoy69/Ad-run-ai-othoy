@@ -42,3 +42,83 @@
 {"timestamp": "2026-06-17T14:35:47.204560", "level": "INFO", "name": "MetaAdsAI.social", "message": "Content directories: images=assets/images, videos=assets/videos", "logger": "MetaAdsAI.social", "service": "MetaAdsAI"}
 {"timestamp": "2026-06-17T14:35:47.205566", "level": "INFO", "name": "MetaAdsAI.social", "message": "Content directories: images=assets/images, videos=assets/videos", "logger": "MetaAdsAI.social", "service": "MetaAdsAI"}
 {"timestamp": "2026-06-17T14:35:47.205767", "level": "INFO", "name": "MetaAdsAI.social", "message": "Found 0 content files", "logger": "MetaAdsAI.social", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:04.036337", "level": "INFO", "name": "MetaAdsAI", "message": "Logging system initialized", "log_level": "INFO", "log_file": "./logs/app.log", "log_format": "json", "logger": "MetaAdsAI", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:04.552537", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 2 campaigns", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:05.063215", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 1 campaigns", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:06.083588", "level": "INFO", "name": "MetaAdsAI.api", "message": "Updated campaign camp_123", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:06.592175", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 1 ad sets", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:07.100972", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 0 ad sets", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:07.610589", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 1 ads", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:08.117566", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 1 insights records", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:08.628258", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 0 insights records", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:08.635317", "level": "ERROR", "name": "MetaAdsAI.api", "message": "API error 500: <MagicMock name='mock.json().get().get()' id='4507918288'>", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:08.635760", "level": "ERROR", "name": "MetaAdsAI.api", "message": "API error 500: <MagicMock name='mock.json().get().get()' id='4507918288'>", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:08.636083", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 0 campaigns", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:08.640689", "level": "ERROR", "name": "MetaAdsAI.api", "message": "API error 500: Server Error", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:08.641017", "level": "ERROR", "name": "MetaAdsAI.api", "message": "API error 500: Server Error", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:08.641297", "level": "ERROR", "name": "MetaAdsAI.api", "message": "API error 500: Server Error", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:08.641579", "level": "ERROR", "name": "MetaAdsAI.api", "message": "API error 500: Server Error", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:08.646255", "level": "WARNING", "name": "MetaAdsAI.api", "message": "Rate limited, waiting 1s", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:08.646576", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 0 campaigns", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:08.650060", "level": "WARNING", "name": "MetaAdsAI.api", "message": "Rate limited, waiting 1s", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:08.650384", "level": "WARNING", "name": "MetaAdsAI.api", "message": "Rate limited, waiting 1s", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:08.650868", "level": "WARNING", "name": "MetaAdsAI.api", "message": "Rate limited, waiting 1s", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:08.651096", "level": "WARNING", "name": "MetaAdsAI.api", "message": "Rate limited, waiting 1s", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:09.670182", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 0 campaigns", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:47.223178", "level": "INFO", "name": "MetaAdsAI", "message": "Logging system initialized", "log_level": "INFO", "log_file": "./logs/app.log", "log_format": "json", "logger": "MetaAdsAI", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:47.738736", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 2 campaigns", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:48.249766", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 1 campaigns", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:49.270043", "level": "INFO", "name": "MetaAdsAI.api", "message": "Updated campaign camp_123", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:49.779685", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 1 ad sets", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:50.288092", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 0 ad sets", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:50.795590", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 1 ads", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:51.304094", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 1 insights records", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:51.810421", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 0 insights records", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:51.814601", "level": "ERROR", "name": "MetaAdsAI.api", "message": "API error 500: <MagicMock name='mock.json().get().get()' id='4470398928'>", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:51.814926", "level": "ERROR", "name": "MetaAdsAI.api", "message": "API error 500: <MagicMock name='mock.json().get().get()' id='4470398928'>", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:51.815152", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 0 campaigns", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:51.817672", "level": "ERROR", "name": "MetaAdsAI.api", "message": "API error 500: Server Error", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:51.817866", "level": "ERROR", "name": "MetaAdsAI.api", "message": "API error 500: Server Error", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:51.818031", "level": "ERROR", "name": "MetaAdsAI.api", "message": "API error 500: Server Error", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:51.818197", "level": "ERROR", "name": "MetaAdsAI.api", "message": "API error 500: Server Error", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:51.820423", "level": "WARNING", "name": "MetaAdsAI.api", "message": "Rate limited, waiting 1s", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:51.820617", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 0 campaigns", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:51.822687", "level": "WARNING", "name": "MetaAdsAI.api", "message": "Rate limited, waiting 1s", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:51.822868", "level": "WARNING", "name": "MetaAdsAI.api", "message": "Rate limited, waiting 1s", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:51.823015", "level": "WARNING", "name": "MetaAdsAI.api", "message": "Rate limited, waiting 1s", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:51.823147", "level": "WARNING", "name": "MetaAdsAI.api", "message": "Rate limited, waiting 1s", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:52.834787", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 1 campaigns", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:45:59.662305", "level": "INFO", "name": "MetaAdsAI", "message": "Logging system initialized", "log_level": "INFO", "log_file": "./logs/app.log", "log_format": "json", "logger": "MetaAdsAI", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:00.372486", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 2 campaigns", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:00.878133", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 1 campaigns", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:01.897562", "level": "INFO", "name": "MetaAdsAI.api", "message": "Updated campaign camp_123", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:02.408219", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 1 ad sets", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:02.919593", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 0 ad sets", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:03.425106", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 1 ads", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:03.934547", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 1 insights records", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:04.442361", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 0 insights records", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:04.446660", "level": "ERROR", "name": "MetaAdsAI.api", "message": "API error 500: <MagicMock name='mock.json().get().get()' id='4444560016'>", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:04.446999", "level": "ERROR", "name": "MetaAdsAI.api", "message": "API error 500: <MagicMock name='mock.json().get().get()' id='4444560016'>", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:04.447239", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 0 campaigns", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:04.449632", "level": "ERROR", "name": "MetaAdsAI.api", "message": "API error 500: Server Error", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:04.449829", "level": "ERROR", "name": "MetaAdsAI.api", "message": "API error 500: Server Error", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:04.450007", "level": "ERROR", "name": "MetaAdsAI.api", "message": "API error 500: Server Error", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:04.450170", "level": "ERROR", "name": "MetaAdsAI.api", "message": "API error 500: Server Error", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:04.452410", "level": "WARNING", "name": "MetaAdsAI.api", "message": "Rate limited, waiting 1s", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:04.452627", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 0 campaigns", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:04.455335", "level": "WARNING", "name": "MetaAdsAI.api", "message": "Rate limited, waiting 1s", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:04.455532", "level": "WARNING", "name": "MetaAdsAI.api", "message": "Rate limited, waiting 1s", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:04.455683", "level": "WARNING", "name": "MetaAdsAI.api", "message": "Rate limited, waiting 1s", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:04.455824", "level": "WARNING", "name": "MetaAdsAI.api", "message": "Rate limited, waiting 1s", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:05.471604", "level": "INFO", "name": "MetaAdsAI.api", "message": "Retrieved 1 campaigns", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:06.497545", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Added product: Test Fish", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:06.500101", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Added product: Test Fish", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:06.502098", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Added product: Test Fish", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:06.502352", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Updated product: test_1", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:06.504223", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Added product: Test Fish", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:06.504640", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Deleted product: test_1", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:06.506755", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Added video: Test Video", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:06.520745", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Created order: ORD-20260617-95F529", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:06.522579", "level": "INFO", "name": "MetaAdsAI.social", "message": "Content directories: images=assets/images, videos=assets/videos", "logger": "MetaAdsAI.social", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:06.523652", "level": "INFO", "name": "MetaAdsAI.social", "message": "Content directories: images=assets/images, videos=assets/videos", "logger": "MetaAdsAI.social", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:46:06.524131", "level": "INFO", "name": "MetaAdsAI.social", "message": "Found 0 content files", "logger": "MetaAdsAI.social", "service": "MetaAdsAI"}
