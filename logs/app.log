@@ -1,0 +1,44 @@
+{"timestamp": "2026-06-17T08:34:49.125984", "level": "INFO", "name": "MetaAdsAI", "message": "Logging system initialized", "log_level": "INFO", "log_file": "./logs/app.log", "log_format": "json", "logger": "MetaAdsAI", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:34:59.745903", "level": "INFO", "name": "MetaAdsAI", "message": "Logging system initialized", "log_level": "INFO", "log_file": "./logs/app.log", "log_format": "json", "logger": "MetaAdsAI", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:06.088694", "level": "INFO", "name": "MetaAdsAI", "message": "Logging system initialized", "log_level": "INFO", "log_file": "./logs/app.log", "log_format": "json", "logger": "MetaAdsAI", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:06.329866", "level": "WARNING", "name": "MetaAdsAI.api", "message": "Credentials file not found: ./config/test.json", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:06.330067", "level": "WARNING", "name": "MetaAdsAI.api", "message": "Google Sheets authentication skipped - no credentials", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:06.331914", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Added product: Test Fish", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:06.333100", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Added product: Test Fish", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:06.334143", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Added product: Test Fish", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:06.334313", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Updated product: test_1", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:06.335457", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Added product: Test Fish", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:06.335703", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Deleted product: test_1", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:06.336894", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Added video: Test Video", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:06.360607", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Created order: ORD-20260617-402443", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:06.361660", "level": "INFO", "name": "MetaAdsAI.social", "message": "Content directories: images=assets/images, videos=assets/videos", "logger": "MetaAdsAI.social", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:06.362448", "level": "INFO", "name": "MetaAdsAI.social", "message": "Content directories: images=assets/images, videos=assets/videos", "logger": "MetaAdsAI.social", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:06.362627", "level": "INFO", "name": "MetaAdsAI.social", "message": "Found 0 content files", "logger": "MetaAdsAI.social", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:34.915917", "level": "INFO", "name": "MetaAdsAI", "message": "Logging system initialized", "log_level": "INFO", "log_file": "./logs/app.log", "log_format": "json", "logger": "MetaAdsAI", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:35.198241", "level": "WARNING", "name": "MetaAdsAI.api", "message": "Credentials file not found: ./config/test.json", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:35.198343", "level": "WARNING", "name": "MetaAdsAI.api", "message": "Google Sheets authentication skipped - no credentials", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:35.200108", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Added product: Test Fish", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:35.201135", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Added product: Test Fish", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:35.202108", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Added product: Test Fish", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:35.202260", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Updated product: test_1", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:35.203258", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Added product: Test Fish", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:35.203537", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Deleted product: test_1", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:35.204758", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Added video: Test Video", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:35.206485", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Created order: ORD-20260617-E2E128", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:35.207600", "level": "INFO", "name": "MetaAdsAI.social", "message": "Content directories: images=assets/images, videos=assets/videos", "logger": "MetaAdsAI.social", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:35.208470", "level": "INFO", "name": "MetaAdsAI.social", "message": "Content directories: images=assets/images, videos=assets/videos", "logger": "MetaAdsAI.social", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T08:35:35.208670", "level": "INFO", "name": "MetaAdsAI.social", "message": "Found 0 content files", "logger": "MetaAdsAI.social", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:35:46.926739", "level": "INFO", "name": "MetaAdsAI", "message": "Logging system initialized", "log_level": "INFO", "log_file": "./logs/app.log", "log_format": "json", "logger": "MetaAdsAI", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:35:47.195415", "level": "WARNING", "name": "MetaAdsAI.api", "message": "Credentials file not found: ./config/test.json", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:35:47.195521", "level": "WARNING", "name": "MetaAdsAI.api", "message": "Google Sheets authentication skipped - no credentials", "logger": "MetaAdsAI.api", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:35:47.197482", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Added product: Test Fish", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:35:47.198462", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Added product: Test Fish", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:35:47.199456", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Added product: Test Fish", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:35:47.199616", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Updated product: test_1", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:35:47.200607", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Added product: Test Fish", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:35:47.200835", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Deleted product: test_1", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:35:47.201987", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Added video: Test Video", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:35:47.203577", "level": "INFO", "name": "MetaAdsAI.landing", "message": "Created order: ORD-20260617-CFC6D3", "logger": "MetaAdsAI.landing", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:35:47.204544", "level": "INFO", "name": "MetaAdsAI.social", "message": "Content directories: images=assets/images, videos=assets/videos", "logger": "MetaAdsAI.social", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:35:47.205551", "level": "INFO", "name": "MetaAdsAI.social", "message": "Content directories: images=assets/images, videos=assets/videos", "logger": "MetaAdsAI.social", "service": "MetaAdsAI"}
+{"timestamp": "2026-06-17T14:35:47.205756", "level": "INFO", "name": "MetaAdsAI.social", "message": "Found 0 content files", "logger": "MetaAdsAI.social", "service": "MetaAdsAI"}

@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a5f7a">
+    <meta name="description" content="Premium Bangladeshi Fish - Fresh & Halal | Delivered to Your Doorstep">
+    <title>🐟 MetaFish - Bangladeshi Premium Fish</title>
+
+    <style>
+        /* CSS Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a5f7a;
+            --primary-dark: #134a5f;
+            --secondary: #f39c12;
+            --accent: #e74c3c;
+            --bg-light: #f8f9fa;
+            --bg-white: #ffffff;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --success: #27ae60;
+            --shadow: 0 2px 10px rgba(0,0,0,0.1);
+            --shadow-lg: 0 4px 20px rgba(0,0,0,0.15);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        /* Mobile-first container */
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 20px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .header-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background 0.3s;
+        }
+
+        .header-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), #2563eb);
+            color: white;
+            padding: 40px 16px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 28px;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .hero p {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* WhatsApp CTA */
+        .whatsapp-cta {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            max-width: 300px;
+            margin: 20px auto 0;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .whatsapp-cta:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        .whatsapp-cta:active {
+            transform: scale(0.98);
+        }
+
+        /* Categories */
+        .section {
+            padding: 20px 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding: 0 16px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .section-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            padding: 0 16px;
+        }
+
+        .category-card {
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            padding: 16px 8px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .category-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .category-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .category-name {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Product Cards */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            padding: 0 16px;
+        }
+
+        .product-card {
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .product-image {
+            position: relative;
+            height: 140px;
+            background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-image-placeholder {
+            font-size: 48px;
+            opacity: 0.5;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: var(--accent);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .product-badge.stock {
+            background: var(--success);
+        }
+
+        .product-info {
+            padding: 12px;
+        }
+
+        .product-category {
+            font-size: 10px;
+            color: var(--primary);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .product-name {
+            font-size: 14px;
+            font-weight: 600;
+            margin: 4px 0;
+            color: var(--text-dark);
+        }
+
+        .product-name-bn {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .product-price span {
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--text-light);
+        }
+
+        .product-btn {
+            display: block;
+            width: 100%;
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            text-decoration: none;
+            text-align: center;
+            transition: background 0.2s;
+        }
+
+        .product-btn:hover {
+            background: #20bd5a;
+        }
+
+        /* Video Gallery */
+        .video-grid {
+            display: grid;
+            gap: 16px;
+            padding: 0 16px;
+        }
+
+        .video-card {
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            height: 200px;
+            background: #1a1a2e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .play-btn {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .play-btn::after {
+            content: '▶';
+            font-size: 24px;
+            color: var(--primary);
+            margin-left: 4px;
+        }
+
+        .video-duration {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+
+        .video-info {
+            padding: 12px;
+        }
+
+        .video-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .video-meta {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            padding: 20px 16px;
+        }
+
+        .feature {
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .feature-text {
+            font-size: 11px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 30px 16px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .footer-text {
+            font-size: 12px;
+            opacity: 0.6;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-white);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 10px;
+            gap: 4px;
+            transition: color 0.2s;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-icon {
+            font-size: 22px;
+        }
+
+        /* Loading Animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .skeleton {
+            background: #e0e0e0;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Pull to refresh indicator */
+        .refresh-indicator {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-light);
+            font-size: 14px;
+            display: none;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--text-dark);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 14px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        /* Ad Banner */
+        .ad-banner {
+            background: linear-gradient(135deg, var(--secondary), #f59e0b);
+            color: white;
+            padding: 16px;
+            margin: 16px;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+
+        .ad-banner h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .ad-banner p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">🐟 Meta<span>Fish</span></div>
+            <div class="header-actions">
+                <button class="header-btn" onclick="searchProducts()">🔍</button>
+                <button class="header-btn" onclick="viewCart()">🛒</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>🐟 Premium Bangladeshi Fish<br>Fresh & Halal</h1>
+        <p>Direct from Bangladesh to your doorstep in Saudi Arabia & UAE</p>
+        <div class="hero-badges">
+            <span class="badge">✅ 100% Halal</span>
+            <span class="badge">🚚 Fast Delivery</span>
+            <span class="badge">🇧🇩 Authentic</span>
+        </div>
+        <a href="#" class="whatsapp-cta" id="whatsappOrder">
+            <span>📱</span> Order via WhatsApp
+        </a>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="feature">
+            <div class="feature-icon">🚚</div>
+            <div class="feature-text">Free Delivery</div>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">✅</div>
+            <div class="feature-text">100% Halal</div>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">💯</div>
+            <div class="feature-text">Fresh Catch</div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section">
+        <div class="section-header">
+            <h2 class="section-title">🐟 Categories</h2>
+            <a href="#" class="section-link">View All →</a>
+        </div>
+        <div class="categories-grid" id="categoriesGrid">
+            <!-- Categories loaded dynamically -->
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section">
+        <div class="section-header">
+            <h2 class="section-title">⭐ Featured Products</h2>
+            <a href="#products" class="section-link">View All →</a>
+        </div>
+        <div class="products-grid" id="featuredProducts">
+            <!-- Products loaded dynamically -->
+        </div>
+    </section>
+
+    <!-- Promotion Banner -->
+    <div class="ad-banner">
+        <h3>🎉 Eid Special Collection</h3>
+        <p>Up to 20% off on premium Hilsha fish</p>
+    </div>
+
+    <!-- All Products -->
+    <section class="section" id="products">
+        <div class="section-header">
+            <h2 class="section-title">🛒 All Products</h2>
+        </div>
+        <div class="products-grid" id="allProducts">
+            <!-- Products loaded dynamically -->
+        </div>
+    </section>
+
+    <!-- Video Gallery -->
+    <section class="section">
+        <div class="section-header">
+            <h2 class="section-title">🎬 Video Gallery</h2>
+            <a href="#" class="section-link">View All →</a>
+        </div>
+        <div class="video-grid" id="videoGallery">
+            <!-- Videos loaded dynamically -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">🐟 MetaFish</div>
+        <div class="footer-links">
+            <a href="#">Home</a>
+            <a href="#">Products</a>
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+        </div>
+        <p class="footer-text">© 2024 MetaFish. All rights reserved.</p>
+    </footer>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active">
+            <span class="nav-icon">🏠</span>
+            <span>Home</span>
+        </a>
+        <a href="#products" class="nav-item">
+            <span class="nav-icon">🛒</span>
+            <span>Shop</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="nav-icon">🎬</span>
+            <span>Videos</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="nav-icon">📱</span>
+            <span>WhatsApp</span>
+        </a>
+    </nav>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Configuration
+        const CONFIG = {
+            apiBase: '/api',
+            whatsappNumber: '+966XXXXXXXXX'
+        };
+
+        // Toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Load categories
+        async function loadCategories() {
+            const grid = document.getElementById('categoriesGrid');
+
+            // Default categories
+            const categories = [
+                { id: 'hilsha', name: 'Hilsha', icon: '🐟' },
+                { id: 'rohu', name: 'Rohu', icon: '🐠' },
+                { id: 'catla', name: 'Catla', icon: '🐡' },
+                { id: 'pangash', name: 'Pangash', icon: '🦈' },
+                { id: 'dry', name: 'Dry Fish', icon: '☀️' },
+                { id: 'marine', name: 'Marine', icon: '🌊' },
+                { id: 'fresh', name: 'Freshwater', icon: '💧' },
+                { id: 'others', name: 'Others', icon: '🐟' }
+            ];
+
+            grid.innerHTML = categories.map(cat => `
+                <a href="#products?category=${cat.id}" class="category-card">
+                    <div class="category-icon">${cat.icon}</div>
+                    <div class="category-name">${cat.name}</div>
+                </a>
+            `).join('');
+        }
+
+        // Load products
+        async function loadProducts() {
+            const featuredGrid = document.getElementById('featuredProducts');
+            const allGrid = document.getElementById('allProducts');
+
+            // Sample products
+            const products = [
+                {
+                    id: 'hilsha-1',
+                    name: 'Premium Hilsha Fish',
+                    name_bn: 'প্রিমিয়াম ইলিশ মাছ',
+                    category: 'hilsha',
+                    price: 180,
+                    unit: 'kg',
+                    featured: true,
+                    in_stock: true
+                },
+                {
+                    id: 'rohu-1',
+                    name: 'Fresh Rohu Fish',
+                    name_bn: 'তাজা রুই মাছ',
+                    category: 'rohu',
+                    price: 120,
+                    unit: 'kg',
+                    featured: true,
+                    in_stock: true
+                },
+                {
+                    id: 'catla-1',
+                    name: 'Big Catla Fish',
+                    name_bn: 'বড় কাতলা মাছ',
+                    category: 'catla',
+                    price: 130,
+                    unit: 'kg',
+                    featured: false,
+                    in_stock: true
+                },
+                {
+                    id: 'pangash-1',
+                    name: 'Fresh Pangash',
+                    name_bn: 'তাজা পাঙাশ',
+                    category: 'pangash',
+                    price: 90,
+                    unit: 'kg',
+                    featured: true,
+                    in_stock: true
+                }
+            ];
+
+            const productHTML = (product) => `
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-image-placeholder">🐟</div>
+                        ${product.featured ? '<span class="product-badge">Featured</span>' : ''}
+                        ${!product.in_stock ? '<span class="product-badge stock">Out of Stock</span>' : ''}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-name-bn">${product.name_bn}</div>
+                        <div class="product-price">${product.price} SAR <span>/ ${product.unit}</span></div>
+                        <a href="https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent('I want to order: ' + product.name)}"
+                           class="product-btn"
+                           target="_blank">
+                            🛒 Order Now
+                        </a>
+                    </div>
+                </div>
+            `;
+
+            // Featured products
+            featuredGrid.innerHTML = products
+                .filter(p => p.featured)
+                .map(productHTML)
+                .join('');
+
+            // All products
+            allGrid.innerHTML = products.map(productHTML).join('');
+        }
+
+        // Load videos
+        async function loadVideos() {
+            const gallery = document.getElementById('videoGallery');
+
+            // Sample videos
+            const videos = [
+                {
+                    id: 'v1',
+                    title: 'Fresh Hilsha Fish Selection',
+                    title_bn: 'তাজা ইলিশ মাছ বাছাই',
+                    thumbnail: '',
+                    duration: 120
+                },
+                {
+                    id: 'v2',
+                    title: 'How to Clean Rohu Fish',
+                    title_bn: 'রুই মাছ পরিষ্কার করার নিয়ম',
+                    thumbnail: '',
+                    duration: 90
+                }
+            ];
+
+            gallery.innerHTML = videos.map(video => `
+                <div class="video-card" onclick="playVideo('${video.id}')">
+                    <div class="video-thumbnail">
+                        <div class="product-image-placeholder">🎬</div>
+                        <div class="video-duration">${Math.floor(video.duration / 60)}:${(video.duration % 60).toString().padStart(2, '0')}</div>
+                        <div class="play-btn"></div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">${video.title}</div>
+                        <div class="video-meta">${video.title_bn}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Play video
+        function playVideo(videoId) {
+            showToast('Video player opening...');
+            // In production, this would open a video modal or player
+        }
+
+        // Search products
+        function searchProducts() {
+            showToast('Search coming soon!');
+        }
+
+        // View cart
+        function viewCart() {
+            showToast('Cart coming soon!');
+        }
+
+        // Set WhatsApp number
+        function setWhatsAppNumber(number) {
+            CONFIG.whatsappNumber = number.replace(/[^0-9]/g, '');
+            document.getElementById('whatsappOrder').href =
+                `https://wa.me/${CONFIG.whatsappNumber}`;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCategories();
+            loadProducts();
+            loadVideos();
+
+            // Set default WhatsApp
+            setWhatsAppNumber('966500000000');
+        });
+
+        // Service Worker for PWA (optional)
+        if ('serviceWorker' in navigator) {
+            // navigator.serviceWorker.register('/sw.js');
+        }
+    </script>
+</body>
+</html>
